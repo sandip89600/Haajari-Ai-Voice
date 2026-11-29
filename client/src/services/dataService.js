@@ -1,5 +1,7 @@
 const API_V1 = import.meta.env.VITE_API_BASE_URL || '/api/v1';
-const API_AUTH = import.meta.env.VITE_AUTH_BASE_URL || '/api/auth';
+const API_AUTH =
+  import.meta.env.VITE_AUTH_BASE_URL ||
+  (API_V1.endsWith('/api/v1') ? API_V1.replace(/\/api\/v1$/, '/api/auth') : '/api/auth');
 
 async function request(url, options = {}) {
   const res = await fetch(url, {
