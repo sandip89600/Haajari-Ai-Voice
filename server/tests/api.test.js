@@ -40,6 +40,12 @@ test('protected routes reject unauthenticated requests with 401', async () => {
       const res = await fetch(`${baseUrl}${path}`);
       assert.equal(res.status, 401, `Expected 401 for ${path}`);
     }
+    const delRes = await fetch(`${baseUrl}/api/auth/account`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'any' }),
+    });
+    assert.equal(delRes.status, 401);
   } finally {
     server.close();
   }

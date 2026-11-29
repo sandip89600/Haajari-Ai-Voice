@@ -29,6 +29,8 @@ export const authService = {
   me: () => request(`${API_AUTH}/me`),
   updateProfile: (payload) =>
     request(`${API_AUTH}/profile`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  deleteAccount: (payload) =>
+    request(`${API_AUTH}/account`, { method: 'DELETE', body: JSON.stringify(payload) }),
   forgotPassword: (payload) =>
     request(`${API_AUTH}/forgot-password`, { method: 'POST', body: JSON.stringify(payload) }),
   resetPassword: (payload) =>

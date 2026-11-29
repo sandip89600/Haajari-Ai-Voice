@@ -2,7 +2,16 @@ import express from 'express';
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
-import { Company, Site, User } from '../models/index.js';
+import {
+  Activity,
+  Attendance,
+  CommandReceipt,
+  Company,
+  Payment,
+  Site,
+  User,
+  Worker,
+} from '../models/index.js';
 import { validateBody } from '../middleware/validate.js';
 import {
   clearAuthCookie,
@@ -60,6 +69,10 @@ const updateProfileSchema = z.object({
     .trim()
     .regex(/^[0-9+\-\s]{10,15}$/)
     .optional(),
+});
+
+const deleteAccountSchema = z.object({
+  password: z.string().min(1, 'Password is required to delete your account'),
 });
 
 // POST /api/auth/register
@@ -231,6 +244,43 @@ router.patch('/profile', requireAuth, validateBody(updateProfileSchema), async (
       data: { user: sanitizeUser(updated, req.company) },
       error: null,
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /api/auth/account
+router.delete('/account', requireAuth, validateBody(deleteAccountSchema), async (req, res, next) => {
+  try {
+    const valid = await bcrypt.compare(req.validatedBody.password, req.user.passwordHash);
+    if (!valid) {
+      return res.status(401).json({
+        data: null,
+        error: { message: 'Incorrect password. Account was not deleted.' },
+      });
+    }
+
+    if (req.user.role === 'contractor' && req.user.companyId) {
+      const companyId = req.user.companyId;
+      await Promise.all([
+        Worker.deleteMany({ companyId }),
+        Attendance.deleteMany({ companyId }),
+        Payment.deleteMany({ companyId }),
+        CommandReceipt.deleteMany({ companyId }),
+        Activity.deleteMany({ companyId }),
+        Site.deleteMany({ companyId }),
+        Company.deleteOne({ id: companyId }),
+        User.updateMany(
+          { companyId, role: 'supervisor' },
+          { $set: { companyId: null, status: 'pending', assignedSiteIds: [] } }
+        ),
+      ]);
+    }
+
+    await User.deleteOne({ id: req.user.id });
+    clearAuthCookie(res);
+
+    res.json({ data: { deleted: true }, error: null });
   } catch (err) {
     next(err);
   }

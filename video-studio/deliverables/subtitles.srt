@@ -1,0 +1,92 @@
+1
+00:00:00,000 --> 00:00:05,200
+Hello everyone, today I am presenting Haajari Voice AI,
+
+2
+00:00:05,700 --> 00:00:10,620
+a voice-first construction workforce management platform designed for Bharat.
+
+3
+00:00:11,600 --> 00:00:19,480
+Problem: Across India, many construction contractors still use paper registers to manage workers'
+
+4
+00:00:19,480 --> 00:00:22,220
+attendance, wage, and advance payments.
+
+5
+00:00:22,220 --> 00:00:29,900
+This can lead to inaccurate records, payment disputes, and unnecessary administrative work.
+
+6
+00:00:30,540 --> 00:00:37,880
+The solution is that Haajari Voice AI simplifies the process by allowing contractors to manage
+
+7
+00:00:37,880 --> 00:00:42,460
+their workforce using natural voice commands in Hindi, Marathi, and English.
+
+8
+00:00:43,180 --> 00:00:46,640
+Let me show how it works. Live demonstration.
+
+9
+00:00:47,920 --> 00:00:54,780
+So I will open the Haajari Voice AI dashboard and activate the microphone.
+
+10
+00:00:55,140 --> 00:00:58,900
+"आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।"
+(Mark Ramesh's attendance today and record ₹500 advance.)
+
+11
+00:00:59,180 --> 00:01:06,860
+The system understands the command and identifies the worker, exact attendance status, and advance
+
+12
+00:01:06,860 --> 00:01:10,040
+amount displayed on the confirmation screen.
+
+13
+00:01:10,040 --> 00:01:15,820
+After that, the record is saved and the dashboard is updated.
+
+14
+00:01:16,800 --> 00:01:25,380
+The contractor can also review the attendance and payment history without maintaining paper registers.
+
+15
+00:01:25,380 --> 00:01:27,540
+Error handling.
+
+16
+00:01:27,860 --> 00:01:31,640
+Construction sites are often noisy. When a command is unclear,
+
+17
+00:01:31,900 --> 00:01:36,180
+the system requests clarification instead of saving incorrect information.
+
+18
+00:01:36,500 --> 00:01:43,600
+If multiple workers have the same name, the system will ask the contractor to select the correct worker.
+
+19
+00:01:44,280 --> 00:01:55,200
+Our goal is to reduce administrative work, improve attendance accuracy, and create transparent wage records for construction workers.
+
+20
+00:01:55,460 --> 00:02:01,880
+By making voice the primary interface, we aim to make digital workforce management more accessible.
+
+21
+00:02:02,880 --> 00:02:08,260
+Now Haajari Voice AI is more than a workforce management platform.
+
+22
+00:02:08,660 --> 00:02:12,340
+It is a step toward accessible digital transformation of Bharat.
+
+23
+00:02:12,820 --> 00:02:13,800
+Thank you.
