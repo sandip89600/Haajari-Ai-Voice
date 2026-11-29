@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-md py-xl lg:px-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Brand Header -->
+    <header class="max-w-3xl w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-compact">
+        <!-- Minimal Construction Helmet + Microphone Logo -->
+        <div class="w-12 h-12 rounded-md bg-primary flex items-center justify-center text-accent" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 15C5 10.0294 9.02944 6 14 6C18.9706 6 23 10.0294 23 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M3 15H25" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M14 4V6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"></path>
+            <rect x="11.5" y="16.5" width="5" height="7" rx="2.5" fill="#F59E0B"></rect>
+            <path d="M9 20.5C9 23.2614 11.2386 25.5 14 25.5C16.7614 25.5 19 23.2614 19 20.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Haajari Voice AI</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Speak. Manage. Build.</p>
+        </div>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md px-compact py-xs rounded-full bg-surface border border-border text-text-secondary">Demo Workspace</span>
+    </header>
+
+    <!-- Main Onboarding Card -->
+    <main class="max-w-4xl w-full mx-auto my-xl">
+      <section class="bg-surface border border-border rounded-lg p-lg lg:p-xl flex flex-col gap-lg shadow-sm">
+        <div class="flex flex-col gap-sm text-center max-w-xl mx-auto">
+          <div class="mx-auto w-16 h-16 rounded-full bg-accent-tint text-on-accent-tint flex items-center justify-center mb-xs">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">mic</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+            Manage your workforce with your voice.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary text-pretty">
+            Attendance, wages and payments. Just speak.
+          </p>
+        </div>
+
+        <!-- Language Selection Cards -->
+        <div class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">
+            Choose your language / भाषा चुनें / भाषा निवडा
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md" role="radiogroup" aria-label="Select Language">
+            <!-- English -->
+            <button type="button" data-lang="en" onclick="selectLang(&#39;en&#39;)" class="lang-card bg-surface text-left border-2 border-border rounded-lg p-lg flex items-center justify-between gap-sm min-h-[80px] hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">English</span>
+              <span class="lang-check material-symbols-outlined text-[24px] text-border-strong" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <!-- Hindi (Default Selected) -->
+            <button type="button" data-lang="hi" onclick="selectLang(&#39;hi&#39;)" class="lang-card bg-accent-tint text-left border-2 border-accent rounded-lg p-lg flex items-center justify-between gap-sm min-h-[80px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="devanagari-lg" class="font-devanagari text-devanagari-lg text-on-surface">हिंदी</span>
+              <span class="lang-check material-symbols-outlined text-[24px] text-on-accent-tint" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </button>
+
+            <!-- Marathi -->
+            <button type="button" data-lang="mr" onclick="selectLang(&#39;mr&#39;)" class="lang-card bg-surface text-left border-2 border-border rounded-lg p-lg flex items-center justify-between gap-sm min-h-[80px] hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="devanagari-lg" class="font-devanagari text-devanagari-lg text-on-surface">मराठी</span>
+              <span class="lang-check material-symbols-outlined text-[24px] text-border-strong" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Microphone Permission Explanation -->
+        <div class="bg-surface-subtle border border-border rounded-DEFAULT p-md flex items-start gap-compact">
+          <span class="material-symbols-outlined text-[22px] text-on-surface-subtle shrink-0 mt-xs" aria-hidden="true">graphic_eq</span>
+          <div class="flex flex-col gap-xs">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Microphone access for voice commands</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Haajari listens only when you tap the microphone button. Built to work clearly on noisy construction sites.
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-md pt-sm">
+          <p id="selected-lang-summary" data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+            Selected: <strong class="text-on-surface">हिंदी (Hindi)</strong>
+          </p>
+          <a href="../02-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-compact rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get Started</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-sm text-text-muted">
+      <p data-design-text-token="label-md" class="font-label text-label-md">Powered by Deep IT Labs</p>
+      <p data-design-text-token="label-md" class="font-label text-label-md">Scaler × Flow — Build for Bharat</p>
+    </footer>
+  </div>
+
+  <script>
+    const langNames = { en: 'English', hi: 'हिंदी (Hindi)', mr: 'मराठी (Marathi)' };
+    function selectLang(code) {
+      try { localStorage.setItem('haajari_lang', code); } catch (e) {}
+      document.querySelectorAll('.lang-card').forEach(card => {
+        const isSelected = card.dataset.lang === code;
+        const icon = card.querySelector('.lang-check');
+        if (isSelected) {
+          card.classList.remove('bg-surface', 'border-border');
+          card.classList.add('bg-accent-tint', 'border-accent');
+          icon.textContent = 'check_circle';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.remove('text-border-strong');
+          icon.classList.add('text-on-accent-tint');
+        } else {
+          card.classList.remove('bg-accent-tint', 'border-accent');
+          card.classList.add('bg-surface', 'border-border');
+          icon.textContent = 'radio_button_unchecked';
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-on-accent-tint');
+          icon.classList.add('text-border-strong');
+        }
+      });
+      document.getElementById('selected-lang-summary').innerHTML =
+        'Selected: <strong class="text-on-surface">' + langNames[code] + '</strong>';
+    }
+  </script>
+
+
+</body></html>

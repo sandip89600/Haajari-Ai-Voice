@@ -1,0 +1,22 @@
+{
+  "name": "haajari-voice-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Haajari Voice AI — Voice-first construction workforce attendance, wages & advance management (Speak. Manage. Build.)",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "dev:client": "npm --workspace=client run dev",
+    "dev:server": "npm --workspace=server run dev",
+    "build": "npm --workspace=client run build",
+    "test": "npm --workspace=shared test && npm --workspace=server test && npm --workspace=client test",
+    "seed": "npm --workspace=server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandatory Voice Interaction States — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-surface border-b border-border px-md lg:px-xl py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-compact">
+        <a href="../03-voice-assistant/VoiceAssistant.html" aria-label="Back to Voice Assistant" class="inline-flex items-center justify-center w-11 h-11 rounded-md border border-border hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Mandatory Voice Interaction States (01–08)</h1>
+          <p class="font-body text-body-md text-text-secondary">Complete state matrix for noisy construction sites and multilingual recovery.</p>
+        </div>
+      </div>
+      <a href="../02-dashboard/HomeDashboard.html" class="min-h-[44px] px-md rounded-md bg-primary text-on-primary inline-flex items-center font-label text-label-lg">Dashboard</a>
+    </header>
+
+    <main class="p-md lg:p-xl max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+      <!-- State 01: Idle -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-text-muted">State 01</span>
+          <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Idle</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-sm py-sm">
+          <div class="w-20 h-20 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">mic</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface">Tap to Speak</h2>
+          <p class="font-body text-body-md text-text-secondary">“Mark Amit present today”</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-xs">
+          <span class="px-compact py-xs rounded-full bg-surface-subtle font-label text-label-md">Mark attendance</span>
+          <span class="px-compact py-xs rounded-full bg-surface-subtle font-label text-label-md">Add advance</span>
+        </div>
+      </article>
+
+      <!-- State 02: Listening -->
+      <article class="bg-surface border-2 border-accent rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-accent-tint">State 02</span>
+          <span class="px-sm py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md">Listening</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-sm py-sm">
+          <div class="w-20 h-20 rounded-full bg-accent text-on-accent ring-8 ring-accent-ring flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">graphic_eq</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface">Listening to your voice...</h2>
+          <p class="font-devanagari text-devanagari-md text-on-surface">“आज रमेश की हाजिरी...”</p>
+        </div>
+        <button type="button" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">Stop Listening</button>
+      </article>
+
+      <!-- State 03: Processing -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-text-muted">State 03</span>
+          <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-md">Processing</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-sm py-sm">
+          <div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">hourglass_top</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface">Understanding your command...</h2>
+          <p class="font-devanagari text-devanagari-md text-text-secondary">“आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।”</p>
+        </div>
+        <span class="text-center font-label text-label-md text-text-muted">Extracting worker &amp; amount</span>
+      </article>
+
+      <!-- State 04: Confirmation -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-text-muted">State 04</span>
+          <span class="px-sm py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md">Confirmation</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-on-surface">Ramesh Kumar</h2>
+          <p class="font-body text-body-md text-text-secondary">Mason · Present (₹700)</p>
+          <p class="font-body text-body-md text-on-surface">Advance: <strong class="tabular-nums">₹500</strong></p>
+        </div>
+        <div class="flex gap-xs">
+          <button type="button" class="flex-1 min-h-[44px] rounded-md border border-border-strong font-label text-label-md">Cancel</button>
+          <button type="button" class="flex-1 min-h-[44px] rounded-md bg-accent text-on-accent font-label text-label-md">Confirm</button>
+        </div>
+      </article>
+
+      <!-- State 05: Success -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-success-tint">State 05</span>
+          <span class="px-sm py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">Success</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-xs">
+          <span class="material-symbols-outlined text-[40px] text-on-success-tint" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Successfully Recorded!</h2>
+          <p class="font-devanagari text-devanagari-md text-text-secondary">“रमेश की हाजिरी दर्ज हो गई।”</p>
+        </div>
+        <div class="flex items-center justify-center gap-xs text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          <span>Playing audio reply</span>
+        </div>
+      </article>
+
+      <!-- State 06: Unclear Voice or Background Noise -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-accent-tint">State 06</span>
+          <span class="px-sm py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md">Unclear Audio</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-xs">
+          <span class="material-symbols-outlined text-[36px] text-on-accent-tint" aria-hidden="true">hearing_disabled</span>
+          <h2 class="font-headline text-headline-md text-on-surface">I couldn&#39;t hear you clearly.</h2>
+          <p class="font-body text-body-md text-text-secondary">Please try again away from machinery noise.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <button type="button" class="w-full min-h-[44px] rounded-md bg-accent text-on-accent font-label text-label-md">Retry Microphone</button>
+          <button type="button" class="w-full min-h-[40px] font-label text-label-md text-text-secondary underline">Type instead</button>
+        </div>
+      </article>
+
+      <!-- State 07: Multiple Workers with Same Name -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-text-muted">State 07</span>
+          <span class="px-sm py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md">Disambiguation</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Which Ramesh do you mean?</h2>
+          <button type="button" class="p-sm rounded-DEFAULT border border-border hover:border-accent text-left">
+            <p class="font-label text-label-lg text-on-surface">Ramesh Kumar</p>
+            <p class="font-label text-label-md text-text-muted">Mason · HM-W-001</p>
+          </button>
+          <button type="button" class="p-sm rounded-DEFAULT border border-border hover:border-accent text-left">
+            <p class="font-label text-label-lg text-on-surface">Ramesh Patil</p>
+            <p class="font-label text-label-md text-text-muted">Helper · HM-W-014</p>
+          </button>
+        </div>
+        <p class="font-label text-label-md text-text-muted">Say “Ramesh Kumar” or tap a card</p>
+      </article>
+
+      <!-- State 08: Network or Microphone Error -->
+      <article class="bg-surface border border-border rounded-lg p-lg flex flex-col justify-between gap-md h-full">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-on-error-tint">State 08</span>
+          <span class="px-sm py-xs rounded-full bg-error-tint text-on-error-tint font-label text-label-md">Mic / Network Error</span>
+        </div>
+        <div class="flex flex-col items-center text-center gap-xs">
+          <span class="material-symbols-outlined text-[36px] text-on-error-tint" aria-hidden="true">mic_off</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Microphone is blocked</h2>
+          <p class="font-body text-body-md text-text-secondary">Allow mic access in browser settings or use manual entry. Nothing was saved.</p>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <button type="button" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-md">Retry Connection</button>
+          <button type="button" class="w-full min-h-[40px] rounded-md border border-border-strong font-label text-label-md">Manual Input Fallback</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

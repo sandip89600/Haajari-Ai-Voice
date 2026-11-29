@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success &amp; Voice Response — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-md py-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="max-w-2xl w-full mx-auto flex items-center justify-between">
+      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Haajari Voice AI</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Shree Krishna Heights</span>
+    </header>
+
+    <main class="max-w-2xl w-full mx-auto my-lg">
+      <section class="bg-surface border border-border rounded-lg p-lg lg:p-xl flex flex-col gap-lg shadow-sm">
+        <!-- Green Checkmark & Heading -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-success-tint text-on-success-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-[44px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">Successfully Recorded!</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">
+            Ramesh&#39;s attendance and advance payment have been saved.
+          </p>
+        </div>
+
+        <!-- Voice Response Card -->
+        <div class="bg-primary text-on-primary rounded-lg p-lg flex items-start gap-md">
+          <button type="button" aria-label="Replay voice response" class="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0 hover:brightness-95">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">volume_up</span>
+          </button>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-ring">Spoken Confirmation</span>
+            <p data-design-text-token="devanagari-lg" class="font-devanagari text-devanagari-lg text-on-primary">
+              “रमेश की हाजिरी और 500 रुपये एडवांस सफलतापूर्वक दर्ज कर दिया गया है।”
+            </p>
+          </div>
+        </div>
+
+        <!-- Saved Record Summary -->
+        <div class="bg-background border border-border rounded-DEFAULT p-md flex flex-col gap-sm">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary">Saved Record Summary</h2>
+          <div class="grid grid-cols-2 gap-sm text-body-md">
+            <div>
+              <span class="font-label text-label-md text-text-muted">Worker</span>
+              <p class="font-label text-label-lg text-on-surface">Ramesh Kumar (HM-W-001)</p>
+            </div>
+            <div>
+              <span class="font-label text-label-md text-text-muted">Attendance</span>
+              <p class="font-label text-label-lg text-on-success-tint">Present (₹700 wage)</p>
+            </div>
+            <div>
+              <span class="font-label text-label-md text-text-muted">Advance Recorded</span>
+              <p class="font-label text-label-lg text-on-surface tabular-nums">₹500</p>
+            </div>
+            <div>
+              <span class="font-label text-label-md text-text-muted">Date &amp; Time</span>
+              <p class="font-label text-label-lg text-on-surface tabular-nums">28 Nov 2026, 10:42 AM</p>
+            </div>
+            <div class="col-span-2">
+              <span class="font-label text-label-md text-text-muted">Construction Site</span>
+              <p class="font-label text-label-lg text-on-surface">Shree Krishna Heights</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row items-center gap-sm pt-sm">
+          <a href="../03-voice-assistant/VoiceAssistant.html" class="w-full sm:flex-1 inline-flex items-center justify-center gap-xs min-h-[52px] px-md rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            <span>Add Another Record</span>
+          </a>
+          <a href="../07-attendance-records/AttendanceRecords.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-surface text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-subtle">
+            View Attendance
+          </a>
+          <a href="../02-dashboard/HomeDashboard.html" class="w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-lg rounded-md bg-surface text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-subtle">
+            Back to Dashboard
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="max-w-2xl w-full mx-auto text-center text-text-muted">
+      <p data-design-text-token="label-md" class="font-label text-label-md">Powered by Deep IT Labs</p>
+    </footer>
+  </div>
+
+
+</body></html>

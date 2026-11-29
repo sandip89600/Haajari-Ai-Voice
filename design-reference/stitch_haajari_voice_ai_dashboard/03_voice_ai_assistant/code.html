@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice AI Assistant — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.15; }
+    }
+    .voice-ring { animation: pulseRing 1.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="bg-surface border-b border-border px-md lg:px-xl py-compact flex items-center justify-between gap-md">
+      <div class="flex items-center gap-compact">
+        <a href="../02-dashboard/HomeDashboard.html" aria-label="Back to Dashboard" class="inline-flex items-center justify-center w-12 h-12 rounded-md border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Haajari Voice AI</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Shree Krishna Heights</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mic</span>
+          <span>Mic Ready</span>
+        </span>
+        <a href="../01-welcome/WelcomeLanguage.html" class="inline-flex items-center gap-xs min-h-[44px] px-compact rounded-DEFAULT border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span>हिं / मर / EN</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Voice Interaction Area -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-md py-lg lg:py-xl flex flex-col items-center justify-center gap-lg">
+      <!-- Prompt Headline -->
+      <div class="text-center flex flex-col gap-xs">
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-on-background text-balance">How can I help you today?</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">Speak naturally in Hindi, Marathi or English.</p>
+      </div>
+
+      <!-- Central Microphone Orb with Concentric Amber Rings -->
+      <div class="relative flex flex-col items-center justify-center py-md">
+        <div class="relative flex items-center justify-center w-44 h-44">
+          <div class="voice-ring absolute inset-0 rounded-full bg-accent-ring"></div>
+          <div class="absolute inset-4 rounded-full bg-accent-tint border border-accent/40"></div>
+          <button id="mic-orb-btn" type="button" onclick="toggleListening()" aria-label="Tap to Speak or Stop Listening" class="relative z-10 w-28 h-28 rounded-full bg-accent text-on-accent shadow-md flex items-center justify-center hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary transition-transform duration-state-change">
+            <span id="mic-orb-icon" class="material-symbols-outlined text-[48px]" aria-hidden="true">mic</span>
+          </button>
+        </div>
+
+        <!-- Listening Indicator & Audio Waveform -->
+        <div class="flex flex-col items-center gap-sm mt-sm">
+          <div class="flex items-center gap-xs h-6" aria-hidden="true">
+            <span class="w-1.5 h-3 rounded-full bg-accent"></span>
+            <span class="w-1.5 h-5 rounded-full bg-accent"></span>
+            <span class="w-1.5 h-6 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-4 rounded-full bg-accent"></span>
+            <span class="w-1.5 h-6 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-3 rounded-full bg-accent"></span>
+          </div>
+          <p id="listening-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-accent-tint">
+            Listening to your voice...
+          </p>
+        </div>
+      </div>
+
+      <!-- Recognized Voice Transcript Card -->
+      <section class="w-full bg-surface border-2 border-accent rounded-lg p-lg flex flex-col gap-md shadow-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-on-accent-tint bg-accent-tint px-compact py-xs rounded-full">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">graphic_eq</span>
+            <span>Live Transcript (Hindi)</span>
+          </span>
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="editTranscript()" class="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT border border-border text-text-secondary hover:bg-surface-subtle font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span>Edit</span>
+            </button>
+            <button type="button" onclick="retryTranscript()" class="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT border border-border text-text-secondary hover:bg-surface-subtle font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span>Retry</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="transcript-text" data-design-text-token="devanagari-lg" class="font-devanagari text-devanagari-lg text-on-surface">
+          “आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।”
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-md pt-sm border-t border-border">
+          <button type="button" onclick="toggleTypeInstead()" class="font-label text-label-lg text-text-secondary hover:text-on-surface underline min-h-[44px]">
+            Type instead
+          </button>
+          <a href="../04-smart-confirmation/SmartConfirmation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-compact rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95">
+            <span>Review Extracted Details</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Hidden Manual Fallback Input -->
+        <div id="manual-fallback" class="hidden pt-sm">
+          <div class="flex gap-sm">
+            <input type="text" value="आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।" class="flex-1 min-h-[48px] px-md rounded-DEFAULT border border-border-strong font-devanagari text-devanagari-md text-on-surface" aria-label="Type command">
+            <a href="../04-smart-confirmation/SmartConfirmation.html" class="min-h-[48px] px-lg rounded-md bg-primary text-on-primary inline-flex items-center font-label text-label-lg">Submit</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Example Multilingual Commands -->
+      <section class="w-full flex flex-col gap-sm">
+        <h3 data-design-text-token="label-md" class="font-label text-label-md text-text-muted uppercase tracking-wide">Try saying</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+          <button type="button" onclick="setSample(&#39;आज रमेश की हाजिरी लगाओ।&#39;)" class="text-left p-md rounded-DEFAULT bg-surface border border-border hover:border-accent flex flex-col gap-xs">
+            <span class="font-label text-label-md text-text-muted">Hindi</span>
+            <span class="font-devanagari text-devanagari-md text-on-surface">“आज रमेश की हाजिरी लगाओ।”</span>
+          </button>
+          <button type="button" onclick="setSample(&#39;आज सुरेशची हजेरी लावा.&#39;)" class="text-left p-md rounded-DEFAULT bg-surface border border-border hover:border-accent flex flex-col gap-xs">
+            <span class="font-label text-label-md text-text-muted">Marathi</span>
+            <span class="font-devanagari text-devanagari-md text-on-surface">“आज सुरेशची हजेरी लावा.”</span>
+          </button>
+          <button type="button" onclick="setSample(&#39;Mark Amit present today.&#39;)" class="text-left p-md rounded-DEFAULT bg-surface border border-border hover:border-accent flex flex-col gap-xs">
+            <span class="font-label text-label-md text-text-muted">English</span>
+            <span class="font-body text-body-lg text-on-surface">“Mark Amit present today.”</span>
+          </button>
+          <button type="button" onclick="setSample(&#39;Ramesh ka 500 rupees advance add karo.&#39;)" class="text-left p-md rounded-DEFAULT bg-surface border border-border hover:border-accent flex flex-col gap-xs">
+            <span class="font-label text-label-md text-text-muted">Mixed (Hinglish)</span>
+            <span class="font-body text-body-lg text-on-surface">“Ramesh ka 500 rupees advance add karo.”</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Link to All 8 Mandatory States -->
+    <footer class="px-md py-md text-center border-t border-border bg-surface">
+      <a href="../09-voice-states/VoiceInteractionStates.html" class="font-label text-label-md text-text-secondary hover:text-on-surface underline">
+        View all 8 mandatory voice interaction states (Idle, Listening, Processing, Unclear, Disambiguation, Error)
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    let listening = true;
+    function toggleListening() {
+      listening = !listening;
+      document.getElementById('mic-orb-icon').textContent = listening ? 'mic' : 'stop';
+      document.getElementById('listening-label').textContent = listening ? 'Listening to your voice...' : 'Tap microphone to resume';
+    }
+    function setSample(text) {
+      document.getElementById('transcript-text').textContent = '“' + text + '”';
+    }
+    function toggleTypeInstead() {
+      document.getElementById('manual-fallback').classList.toggle('hidden');
+    }
+    function editTranscript() {
+      document.getElementById('manual-fallback').classList.remove('hidden');
+    }
+    function retryTranscript() {
+      document.getElementById('transcript-text').textContent = '“आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।”';
+    }
+  </script>
+
+
+</body></html>

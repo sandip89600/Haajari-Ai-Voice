@@ -1,0 +1,261 @@
+import React from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import {
+  Home,
+  Users,
+  Mic,
+  ClipboardCheck,
+  Wallet,
+  Languages,
+  HelpCircle,
+  MapPin,
+  Building2,
+  ArrowRight,
+  HardHat,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext.jsx';
+import { BrandLogo } from './BrandLogo.jsx';
+
+export function formatReadableDate(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  return new Intl.DateTimeFormat('en-IN', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(dt);
+}
+
+export function AppShell({ children }) {
+  const { t, langMeta, sites, siteId, setSiteId, businessDate, dataMode } = useApp();
+
+  const navItems = [
+    { to: '/', label: t.nav.home, icon: Home, end: true },
+    { to: '/workers', label: t.nav.workers, icon: Users },
+    { to: '/voice', label: t.nav.voice, icon: Mic, isVoice: true },
+    { to: '/attendance', label: t.nav.attendance, icon: ClipboardCheck },
+    { to: '/payments', label: t.nav.payments, icon: Wallet },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col lg:flex-row bg-background text-on-background">
+      {/* Desktop Fixed Left Sidebar (240px) */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-surface border-r border-border lg:sticky lg:top-0 lg:h-screen justify-between p-md">
+        <div className="flex flex-col gap-lg">
+          <Link
+            to="/welcome"
+            className="flex items-center gap-compact px-sm py-xs rounded-md hover:bg-surface-subtle transition-colors"
+          >
+            <BrandLogo size={40} />
+            <div>
+              <p className="font-label text-label-lg text-on-surface">{t.brand}</p>
+              <p className="font-label text-label-md text-text-muted">{t.tagline}</p>
+            </div>
+          </Link>
+
+          {/* Active Site Indicator */}
+          <div className="bg-surface-subtle border border-border rounded-DEFAULT p-compact flex flex-col gap-xs">
+            <span className="font-label text-label-md text-text-muted">Active Site</span>
+            <div className="flex items-center gap-xs">
+              <MapPin className="w-4 h-4 text-on-accent-tint shrink-0" aria-hidden="true" />
+              <select
+                aria-label="Select active construction site"
+                value={siteId}
+                onChange={(e) => setSiteId(e.target.value)}
+                className="w-full bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer"
+              >
+                {sites.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Primary Navigation */}
+          <nav aria-label="Main Navigation" className="flex flex-col gap-xs">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              if (item.isVoice) {
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className="flex items-center justify-between gap-compact min-h-[52px] px-compact rounded-md bg-accent text-on-accent font-label text-label-lg shadow-sm hover:brightness-95 my-xs transition-all"
+                  >
+                    <span className="flex items-center gap-compact">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </NavLink>
+                );
+              }
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex items-center gap-compact min-h-[48px] px-compact rounded-md font-label text-label-lg transition-colors ${
+                      isActive
+                        ? 'bg-primary text-on-primary'
+                        : 'text-text-secondary hover:bg-surface-subtle hover:text-on-surface'
+                    }`
+                  }
+                >
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Sidebar Footer Metadata */}
+        <div className="flex flex-col gap-sm pt-md border-t border-border">
+          <Link
+            to="/welcome"
+            className="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
+          >
+            <Languages className="w-4 h-4" aria-hidden="true" />
+            <span>
+              {t.nav.language}: {langMeta.nativeName}
+            </span>
+          </Link>
+          <Link
+            to="/voice-states"
+            className="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
+          >
+            <HelpCircle className="w-4 h-4" aria-hidden="true" />
+            <span>{t.nav.voiceGuide}</span>
+          </Link>
+          <div className="px-compact py-sm rounded-DEFAULT bg-surface-subtle flex flex-col gap-xs">
+            <span className="font-label text-label-md text-on-surface">
+              {dataMode === 'local' ? `${t.demoWorkspace} (Local)` : 'Connected API Mode'}
+            </span>
+            <span className="font-label text-label-md text-text-muted">{t.poweredBy}</span>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 pb-24 lg:pb-0">
+        {/* Sticky Top Header */}
+        <header className="sticky top-0 z-20 bg-surface border-b border-border px-md lg:px-xl py-compact flex items-center justify-between gap-md">
+          <div className="flex items-center gap-compact min-w-0">
+            <div className="lg:hidden w-9 h-9 rounded-md bg-primary flex items-center justify-center text-accent shrink-0">
+              <HardHat className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div className="flex items-center gap-sm min-w-0">
+              <div className="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT bg-surface-subtle border border-border text-on-surface">
+                <Building2 className="w-4 h-4 text-on-accent-tint shrink-0" aria-hidden="true" />
+                <select
+                  aria-label="Active construction site"
+                  value={siteId}
+                  onChange={(e) => setSiteId(e.target.value)}
+                  className="bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer truncate max-w-[170px] sm:max-w-none"
+                >
+                  {sites.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <span className="hidden md:inline font-body text-body-md text-text-secondary">
+                {formatReadableDate(businessDate)}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-sm shrink-0">
+            <span className="hidden sm:inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle border border-border font-label text-label-md text-text-secondary">
+              {dataMode === 'local' ? 'Local Demo' : 'API'}
+            </span>
+            <Link
+              to="/welcome"
+              className="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle"
+            >
+              <Languages className="w-4 h-4" aria-hidden="true" />
+              <span>{langMeta.shortLabel} / EN</span>
+            </Link>
+            <div
+              className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg"
+              aria-label="Contractor profile"
+            >
+              VK
+            </div>
+          </div>
+        </header>
+
+        <main className="p-md lg:p-xl max-w-6xl w-full mx-auto flex flex-col gap-lg">
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Fixed Bottom Navigation */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border px-sm py-xs flex items-center justify-around"
+      >
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+              isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
+            }`
+          }
+        >
+          <Home className="w-5 h-5" aria-hidden="true" />
+          <span>{t.nav.home}</span>
+        </NavLink>
+        <NavLink
+          to="/workers"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+              isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
+            }`
+          }
+        >
+          <Users className="w-5 h-5" aria-hidden="true" />
+          <span>{t.nav.workers}</span>
+        </NavLink>
+        <NavLink
+          to="/voice"
+          aria-label={t.nav.voice}
+          className="-mt-6 w-16 h-16 rounded-full bg-accent text-on-accent shadow-md ring-4 ring-surface flex items-center justify-center"
+        >
+          <Mic className="w-7 h-7" aria-hidden="true" />
+        </NavLink>
+        <NavLink
+          to="/attendance"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+              isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
+            }`
+          }
+        >
+          <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
+          <span>{t.nav.attendance}</span>
+        </NavLink>
+        <NavLink
+          to="/payments"
+          className={({ isActive }) =>
+            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+              isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
+            }`
+          }
+        >
+          <Wallet className="w-5 h-5" aria-hidden="true" />
+          <span>{t.nav.payments}</span>
+        </NavLink>
+      </nav>
+    </div>
+  );
+}

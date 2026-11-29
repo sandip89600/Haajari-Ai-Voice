@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Fixed Left Sidebar (Desktop 240px) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-surface border-r border-border min-h-[1024px] justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <!-- Brand Logo -->
+        <a href="../01-welcome/WelcomeLanguage.html" class="flex items-center gap-compact px-sm py-xs rounded-md hover:bg-surface-subtle">
+          <div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 15C5 10.0294 9.02944 6 14 6C18.9706 6 23 10.0294 23 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"></path>
+              <path d="M3 15H25" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"></path>
+              <rect x="11.5" y="16.5" width="5" height="7" rx="2.5" fill="#F59E0B"></rect>
+            </svg>
+          </div>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Haajari Voice AI</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Speak. Manage. Build.</p>
+          </div>
+        </a>
+
+        <!-- Active Site Indicator -->
+        <div class="bg-surface-subtle border border-border rounded-DEFAULT p-compact flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Active Site</span>
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-on-accent-tint" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Shree Krishna Heights</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-xs">
+          <a href="../02-dashboard/HomeDashboard.html" class="flex items-center gap-compact min-h-[48px] px-compact rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../06-worker-management/WorkerManagement.html" class="flex items-center gap-compact min-h-[48px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Workers</span>
+          </a>
+          <!-- Prominent Voice AI Action -->
+          <a href="../03-voice-assistant/VoiceAssistant.html" class="flex items-center justify-between gap-compact min-h-[52px] px-compact rounded-md bg-accent text-on-accent font-label text-label-lg shadow-sm hover:brightness-95 my-xs">
+            <span class="flex items-center gap-compact">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">Voice AI</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../07-attendance-records/AttendanceRecords.html" class="flex items-center gap-compact min-h-[48px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Attendance</span>
+          </a>
+          <a href="../08-payments-advances/PaymentsAdvances.html" class="flex items-center gap-compact min-h-[48px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Payments</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Metadata -->
+      <div class="flex flex-col gap-sm pt-md border-t border-border">
+        <a href="../01-welcome/WelcomeLanguage.html" class="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-md">Language: हिंदी / EN</span>
+        </a>
+        <a href="../09-voice-states/VoiceInteractionStates.html" class="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+          <span data-design-text-token="label-md">Help &amp; Voice Guide</span>
+        </a>
+        <div class="px-compact py-sm rounded-DEFAULT bg-surface-subtle flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Demo Workspace</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Powered by Deep IT Labs</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-border px-md lg:px-xl py-compact flex items-center justify-between gap-md">
+        <div class="flex items-center gap-compact">
+          <div class="lg:hidden w-9 h-9 rounded-md bg-primary flex items-center justify-center text-accent" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">engineering</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT bg-surface-subtle border border-border text-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px] text-on-accent-tint" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg">Shree Krishna Heights</span>
+              <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">expand_more</span>
+            </button>
+            <span data-design-text-token="body-md" class="hidden md:inline font-body text-body-md text-text-secondary">Sat, 28 Nov 2026</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <a href="../01-welcome/WelcomeLanguage.html" class="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-md">हिं / EN</span>
+          </a>
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg" aria-label="Contractor profile">
+            VK
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Content -->
+      <main class="p-md lg:p-xl max-w-6xl w-full mx-auto flex flex-col gap-lg">
+        <!-- Greeting -->
+        <section class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Good Morning, Contractor!</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary">Manage your workforce with a simple voice command.</p>
+        </section>
+
+        <!-- Primary Voice Assistant Card (Hero) -->
+        <section class="bg-primary text-on-primary rounded-lg p-lg lg:p-xl flex flex-col lg:flex-row items-center justify-between gap-lg border border-border">
+          <div class="flex flex-col gap-md text-center lg:text-left max-w-xl">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary text-balance">What would you like to do?</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-accent-ring text-pretty">
+                Tap the microphone and speak in your language.
+              </p>
+            </div>
+            <!-- Example Command Chips -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-sm">
+              <a href="../03-voice-assistant/VoiceAssistant.html" class="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-on-accent-tint" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-md">Mark attendance</span>
+              </a>
+              <a href="../03-voice-assistant/VoiceAssistant.html" class="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-on-accent-tint" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-md">Add advance</span>
+              </a>
+              <a href="../03-voice-assistant/VoiceAssistant.html" class="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-on-accent-tint" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-md">Check today&#39;s attendance</span>
+              </a>
+              <a href="../03-voice-assistant/VoiceAssistant.html" class="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-on-accent-tint" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-md">Check worker records</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Large Circular Amber Microphone Orb -->
+          <div class="flex flex-col items-center gap-compact shrink-0">
+            <a href="../03-voice-assistant/VoiceAssistant.html" aria-label="Tap to Speak" data-component-id="button-mic-orb" data-component-type="button" data-component-variant="icon" class="w-28 h-28 rounded-full bg-accent text-on-accent flex items-center justify-center ring-8 ring-accent-ring/30 hover:brightness-95 active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[48px]" aria-hidden="true">mic</span>
+            </a>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-ring">Tap to Speak</span>
+          </div>
+        </section>
+
+        <!-- Attendance Overview (5 KPI Cards) -->
+        <section class="flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Today&#39;s Attendance Overview</h2>
+            <a href="../07-attendance-records/AttendanceRecords.html" class="font-label text-label-lg text-on-surface hover:underline">View Sheet</a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md items-stretch">
+            <!-- Total Workers -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Total Workers</span>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">groups</span>
+              </div>
+              <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-surface tabular-nums">28</p>
+            </article>
+            <!-- Present -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-tint">Present</span>
+                <span class="material-symbols-outlined text-[20px] text-on-success-tint" aria-hidden="true">check_circle</span>
+              </div>
+              <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-success-tint tabular-nums">20</p>
+            </article>
+            <!-- Absent -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-error-tint">Absent</span>
+                <span class="material-symbols-outlined text-[20px] text-on-error-tint" aria-hidden="true">cancel</span>
+              </div>
+              <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-error-tint tabular-nums">3</p>
+            </article>
+            <!-- Half Day -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-accent-tint">Half Day</span>
+                <span class="material-symbols-outlined text-[20px] text-on-accent-tint" aria-hidden="true">schedule</span>
+              </div>
+              <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-accent-tint tabular-nums">1</p>
+            </article>
+            <!-- Not Marked -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 sm:col-span-1 bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Not Marked</span>
+                <span class="material-symbols-outlined text-[20px] text-text-muted" aria-hidden="true">radio_button_unchecked</span>
+              </div>
+              <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-surface tabular-nums">4</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Financial Overview + Recent Activity Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+          <!-- Financial Overview (4 cols) -->
+          <section class="lg:col-span-5 flex flex-col gap-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Today&#39;s Financial Overview</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-md">
+              <article class="bg-surface border border-border rounded-lg p-lg flex items-center justify-between">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Today&#39;s Wages</span>
+                  <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-surface tabular-nums">₹15,400</p>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">21 workers logged</span>
+                </div>
+                <div class="w-12 h-12 rounded-md bg-success-tint text-on-success-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance_wallet</span>
+                </div>
+              </article>
+              <article class="bg-surface border border-border rounded-lg p-lg flex items-center justify-between">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Today&#39;s Advances</span>
+                  <p data-design-text-token="kpi-lg" class="font-kpi text-kpi-lg-mobile lg:text-kpi-lg text-on-surface tabular-nums">₹3,500</p>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Recorded via voice &amp; manual</span>
+                </div>
+                <div class="w-12 h-12 rounded-md bg-accent-tint text-on-accent-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">payments</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Recent Activity (7 cols) -->
+          <section class="lg:col-span-7 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Recent Activity</h2>
+              <a href="../07-attendance-records/AttendanceRecords.html" class="font-label text-label-lg text-on-surface hover:underline">View All</a>
+            </div>
+            <div class="bg-surface border border-border rounded-lg divide-y divide-border">
+              <!-- Item 1 -->
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-compact">
+                  <div class="w-10 h-10 rounded-full bg-surface-subtle text-on-surface flex items-center justify-center font-label text-label-lg shrink-0">RK</div>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ramesh Kumar — Attendance marked</p>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Mason · Voice command · 08:42 AM</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mic</span>
+                  <span>Present</span>
+                </span>
+              </div>
+              <!-- Item 2 -->
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-compact">
+                  <div class="w-10 h-10 rounded-full bg-surface-subtle text-on-surface flex items-center justify-center font-label text-label-lg shrink-0">SP</div>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Suresh Patil — ₹500 advance recorded</p>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Carpenter · Voice command · 09:15 AM</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md tabular-nums shrink-0">
+                  <span>₹500</span>
+                </span>
+              </div>
+              <!-- Item 3 -->
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-compact">
+                  <div class="w-10 h-10 rounded-full bg-surface-subtle text-on-surface flex items-center justify-center font-label text-label-lg shrink-0">AS</div>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Amit Sharma — Half-day attendance</p>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Electrician · Voice command · 10:05 AM</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span>Half Day</span>
+                </span>
+              </div>
+              <!-- Item 4 -->
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex items-center gap-compact">
+                  <div class="w-10 h-10 rounded-full bg-surface-subtle text-on-surface flex items-center justify-center font-label text-label-lg shrink-0">MY</div>
+                  <div>
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Manoj Yadav — Attendance updated</p>
+                    <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Helper · Manual entry · 10:30 AM</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Present</span>
+                </span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border px-sm py-xs flex items-center justify-around">
+      <a href="../02-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span>Home</span>
+      </a>
+      <a href="../06-worker-management/WorkerManagement.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-text-muted font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span>Workers</span>
+      </a>
+      <a href="../03-voice-assistant/VoiceAssistant.html" aria-label="Voice AI" class="-mt-6 w-16 h-16 rounded-full bg-accent text-on-accent shadow-md ring-4 ring-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[30px]" aria-hidden="true">mic</span>
+      </a>
+      <a href="../07-attendance-records/AttendanceRecords.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-text-muted font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+        <span>Attendance</span>
+      </a>
+      <a href="../08-payments-advances/PaymentsAdvances.html" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-text-muted font-label text-label-md">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+        <span>Payments</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

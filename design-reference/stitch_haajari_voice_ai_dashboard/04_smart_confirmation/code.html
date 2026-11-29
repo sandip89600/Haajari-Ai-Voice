@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Confirmation — Haajari Voice AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'accent': '#F59E0B',
+        'on-accent': '#0F172A',
+        'accent-tint': '#FFEEDE',
+        'on-accent-tint': '#653E00',
+        'accent-ring': '#FFDDB8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F0F8',
+        'on-surface-subtle': '#3F465C',
+        'text-secondary': '#3F465C',
+        'text-muted': '#565E74',
+        'border': '#E2E2E9',
+        'border-strong': '#C6C6CD',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-tint': '#C5FFC8',
+        'on-success-tint': '#005320',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#93000B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'compact': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'devanagari-lg': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'devanagari-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'voice-pulse': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="bg-surface border-b border-border px-md lg:px-xl py-compact flex items-center justify-between">
+      <div class="flex items-center gap-compact">
+        <a href="../03-voice-assistant/VoiceAssistant.html" aria-label="Back to Voice Assistant" class="inline-flex items-center justify-center w-12 h-12 rounded-md border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Please confirm the details</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Record is not saved until you confirm</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pending_actions</span>
+        <span>Awaiting Confirmation</span>
+      </span>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-md py-lg lg:py-xl flex flex-col gap-lg">
+      <!-- Original Voice Command -->
+      <section class="bg-surface-subtle border border-border rounded-lg p-md flex items-start gap-compact">
+        <span class="material-symbols-outlined text-[22px] text-on-accent-tint shrink-0 mt-xs" aria-hidden="true">mic</span>
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Recognized Voice Command</p>
+          <p data-design-text-token="devanagari-md" class="font-devanagari text-devanagari-md text-on-surface">
+            “आज रमेश की हाजिरी लगाओ और 500 रुपये एडवांस दर्ज करो।”
+          </p>
+        </div>
+      </section>
+
+      <!-- Structured Extracted Details Card -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-lg shadow-sm">
+        <!-- Worker Information -->
+        <div class="flex items-center justify-between gap-md pb-md border-b border-border">
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">
+              RK
+            </div>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ramesh Kumar</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">HM-W-001 · Mason</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Site: Shree Krishna Heights</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span>Matched</span>
+          </span>
+        </div>
+
+        <!-- Attendance & Advance Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <!-- Attendance Details -->
+          <div class="bg-background border border-border rounded-DEFAULT p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Attendance Details</span>
+              <span class="material-symbols-outlined text-[18px] text-on-success-tint" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Date</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Today (28 Nov)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Status</span>
+              <span class="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Present</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Daily Wage</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹700</span>
+            </div>
+          </div>
+
+          <!-- Advance Payment Details -->
+          <div class="bg-background border border-border rounded-DEFAULT p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Advance Payment Details</span>
+              <span class="material-symbols-outlined text-[18px] text-on-accent-tint" aria-hidden="true">payments</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Transaction Type</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Advance Payment</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Amount</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">₹500</span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-text-muted">Ledger entry only (no bank transfer)</p>
+          </div>
+        </div>
+
+        <!-- Voice Confirmation Guidance -->
+        <div class="bg-accent-tint border border-accent/40 rounded-DEFAULT p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-compact">
+            <div class="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mic</span>
+            </div>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-accent-tint">Voice Confirmation</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Say <strong>“Confirm”</strong> to save or <strong>“Cancel”</strong> to discard.</p>
+            </div>
+          </div>
+          <span class="hidden sm:inline font-label text-label-md text-on-accent-tint">Listening...</span>
+        </div>
+
+        <!-- Touch Action Buttons -->
+        <footer class="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-border">
+          <div class="flex items-center gap-sm w-full sm:w-auto">
+            <a href="../03-voice-assistant/VoiceAssistant.html" class="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface text-on-error-tint border border-border-strong font-label text-label-lg hover:bg-error-tint">
+              Cancel
+            </a>
+            <a href="../03-voice-assistant/VoiceAssistant.html" class="flex-1 sm:flex-none inline-flex items-center justify-center min-h-[48px] px-lg rounded-md bg-surface text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-subtle">
+              Edit Details
+            </a>
+          </div>
+          <a href="../05-success-response/SuccessResponse.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-[52px] px-xl rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span>Confirm and Save</span>
+          </a>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
