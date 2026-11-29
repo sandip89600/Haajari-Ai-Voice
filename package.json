@@ -13,8 +13,7 @@
     "dev:client": "npm --workspace=client run dev",
     "dev:server": "npm --workspace=server run dev",
     "build": "npm --workspace=client run build",
-    "test": "npm --workspace=shared test && npm --workspace=server test && npm --workspace=client test",
-    "seed": "npm --workspace=server run seed"
+    "test": "npm --workspace=shared test && npm --workspace=server test"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

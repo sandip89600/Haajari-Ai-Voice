@@ -10,6 +10,8 @@ import {
   Circle,
   Wallet,
   Banknote,
+  Building2,
+  Plus,
 } from 'lucide-react';
 import { formatINR } from '@haajari/shared';
 import { useApp } from '../context/AppContext.jsx';
@@ -18,7 +20,7 @@ import { AppShell } from '../components/AppShell.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
 export function DashboardPage() {
-  const { t, siteId, businessDate, refreshTick, showToast } = useApp();
+  const { t, user, sites, siteId, businessDate, refreshTick, showToast } = useApp();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -52,10 +54,19 @@ export function DashboardPage() {
     todayWagesPaise: 0,
     todayAdvancesPaise: 0,
   };
-
+  const totalSites = data?.totalSites ?? sites.length;
+  const totalSupervisors = data?.totalSupervisors ?? 0;
   const recentActivity = data?.recentActivity || [];
 
   const kpiCards = [
+    {
+      label: 'Total Sites',
+      value: totalSites,
+      icon: Building2,
+      textClass: 'text-on-surface',
+      labelClass: 'text-text-secondary',
+      iconClass: 'text-text-muted',
+    },
     {
       label: t.dashboard.totalWorkers,
       value: metrics.totalWorkers,
@@ -88,22 +99,33 @@ export function DashboardPage() {
       labelClass: 'text-on-accent-tint',
       iconClass: 'text-on-accent-tint',
     },
-    {
-      label: t.dashboard.notMarked,
-      value: metrics.notMarkedCount,
-      icon: Circle,
-      textClass: 'text-on-surface',
-      labelClass: 'text-text-secondary',
-      iconClass: 'text-text-muted',
-      spanClass: 'col-span-2 sm:col-span-1',
-    },
+    ...(user?.role === 'contractor'
+      ? [
+          {
+            label: 'Supervisors',
+            value: totalSupervisors,
+            icon: Circle,
+            textClass: 'text-on-surface',
+            labelClass: 'text-text-secondary',
+            iconClass: 'text-text-muted',
+          },
+        ]
+      : [
+          {
+            label: t.dashboard.notMarked,
+            value: metrics.notMarkedCount,
+            icon: Circle,
+            textClass: 'text-on-surface',
+            labelClass: 'text-text-secondary',
+            iconClass: 'text-text-muted',
+          },
+        ]),
   ];
 
   const chips = [
-    { label: t.dashboard.chips.markAttendance, preset: 'आज सुरेश की हाजिरी लगाओ' },
-    { label: t.dashboard.chips.addAdvance, preset: 'Suresh ka 500 rupees advance add karo' },
+    { label: t.dashboard.chips.markAttendance, preset: 'Mark attendance today' },
+    { label: t.dashboard.chips.addAdvance, preset: 'Add 500 rupees advance' },
     { label: t.dashboard.chips.checkAttendance, preset: 'आज कितने मजदूर उपस्थित हैं?' },
-    { label: t.dashboard.chips.checkWorker, preset: "Show Suresh's advance history" },
   ];
 
   const getInitials = (name = '') =>
@@ -117,10 +139,47 @@ export function DashboardPage() {
   return (
     <AppShell>
       {/* Greeting */}
-      <section className="flex flex-col gap-xs">
-        <h1 className="font-headline text-headline-lg text-on-background">{t.dashboard.greeting}</h1>
-        <p className="font-body text-body-lg text-text-secondary">{t.dashboard.subhead}</p>
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div className="flex flex-col gap-xs">
+          <h1 className="font-headline text-headline-lg text-on-background">
+            Welcome, {user?.fullName || 'User'}
+          </h1>
+          <p className="font-body text-body-lg text-text-secondary">{t.dashboard.subhead}</p>
+        </div>
+        {sites.length === 0 && user?.role === 'contractor' && (
+          <Link
+            to="/team"
+            className="inline-flex items-center justify-center gap-xs min-h-[48px] px-lg rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95"
+          >
+            <Plus className="w-5 h-5" />
+            <span>Create First Site</span>
+          </Link>
+        )}
       </section>
+
+      {/* Empty Site Banner */}
+      {sites.length === 0 && (
+        <div className="bg-surface border border-border rounded-lg p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h2 className="font-headline text-headline-md text-on-surface">
+              No construction sites yet. Create your first site.
+            </h2>
+            <p className="font-body text-body-md text-text-secondary">
+              {user?.role === 'contractor'
+                ? 'Add a construction site to start adding workers and recording voice attendance.'
+                : 'Ask your contractor to assign you to a construction site.'}
+            </p>
+          </div>
+          {user?.role === 'contractor' && (
+            <Link
+              to="/team"
+              className="min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center shrink-0"
+            >
+              Go to Sites &amp; Team
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* Primary Voice Assistant Card (Hero) */}
       <motion.section
@@ -143,8 +202,9 @@ export function DashboardPage() {
               <button
                 key={c.label}
                 type="button"
+                disabled={!siteId}
                 onClick={() => navigate('/voice', { state: { presetTranscript: c.preset } })}
-                className="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-accent-tint transition-colors disabled:opacity-50"
               >
                 <Mic className="w-4 h-4 text-on-accent-tint" aria-hidden="true" />
                 <span>{c.label}</span>
@@ -165,7 +225,7 @@ export function DashboardPage() {
         </div>
       </motion.section>
 
-      {/* Attendance Overview (5 KPI Cards) */}
+      {/* Attendance Overview (KPI Cards) */}
       <section className="flex flex-col gap-md">
         <div className="flex items-center justify-between">
           <h2 className="font-headline text-headline-md text-on-background">
@@ -175,7 +235,7 @@ export function DashboardPage() {
             {t.dashboard.viewSheet}
           </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md items-stretch">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md items-stretch">
           {kpiCards.map((card, idx) => {
             const Icon = card.icon;
             return (
@@ -184,7 +244,7 @@ export function DashboardPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2, delay: idx * 0.04 }}
-                className={`${card.spanClass || ''} bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full`}
+                className="bg-surface border border-border rounded-lg p-md flex flex-col justify-between gap-sm h-full"
               >
                 <div className="flex items-center justify-between">
                   <span className={`font-label text-label-md ${card.labelClass}`}>
@@ -257,7 +317,7 @@ export function DashboardPage() {
           <div className="bg-surface border border-border rounded-lg divide-y divide-border">
             {recentActivity.length === 0 ? (
               <div className="p-lg text-center font-body text-body-md text-text-muted">
-                No activity recorded yet for this site.
+                Your reports will appear here once you have recorded attendance.
               </div>
             ) : (
               recentActivity.slice(0, 5).map((act) => (
@@ -281,7 +341,10 @@ export function DashboardPage() {
                     </div>
                   </div>
                   {act.status ? (
-                    <StatusBadge status={act.status} showVoiceIcon={act.source === 'voice' && act.status === 'present'} />
+                    <StatusBadge
+                      status={act.status}
+                      showVoiceIcon={act.source === 'voice' && act.status === 'present'}
+                    />
                   ) : act.amountPaise ? (
                     <span className="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-accent-tint text-on-accent-tint font-label text-label-md tabular-nums shrink-0">
                       {formatINR(act.amountPaise)}

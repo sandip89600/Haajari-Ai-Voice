@@ -15,6 +15,10 @@ export function PaymentsPage() {
   const [selectedTx, setSelectedTx] = useState(null);
 
   useEffect(() => {
+    if (!siteId) {
+      setData(null);
+      return;
+    }
     let active = true;
     dataService
       .getPayments(siteId, typeFilter)
@@ -226,7 +230,7 @@ export function PaymentsPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-text-secondary">Site</span>
-                <span className="font-label text-on-surface">{activeSite.name}</span>
+                <span className="font-label text-on-surface">{activeSite?.name || ''}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-text-secondary">Status</span>

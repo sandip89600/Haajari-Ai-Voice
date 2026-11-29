@@ -3,8 +3,33 @@
  * Shared between client (local demo mode) and server (API mode).
  */
 
-export const ATTENDANCE_STATUSES = ['present', 'absent', 'half_day'];
+export const ATTENDANCE_STATUSES = ['present', 'absent', 'half_day', 'overtime'];
 export const PAYMENT_TYPES = ['advance', 'wage_payment'];
+
+export const STATUS_TO_CODE = {
+  present: 'P',
+  absent: 'A',
+  half_day: 'HF',
+  overtime: 'OT',
+};
+
+export const CODE_TO_STATUS = {
+  P: 'present',
+  A: 'absent',
+  HF: 'half_day',
+  OT: 'overtime',
+};
+
+export function normalizeAttendanceStatus(input) {
+  if (!input) return null;
+  const trimmed = String(input).trim();
+  if (CODE_TO_STATUS[trimmed.toUpperCase()]) {
+    return CODE_TO_STATUS[trimmed.toUpperCase()];
+  }
+  const lower = trimmed.toLowerCase();
+  if (ATTENDANCE_STATUSES.includes(lower)) return lower;
+  return null;
+}
 
 /**
  * Returns YYYY-MM-DD in Asia/Kolkata timezone.
@@ -63,7 +88,7 @@ export function formatINR(paise) {
  */
 export function calculateWagePaise(status, dailyWagePaise) {
   const rate = Number.isInteger(dailyWagePaise) && dailyWagePaise >= 0 ? dailyWagePaise : 0;
-  if (status === 'present') return rate;
+  if (status === 'present' || status === 'overtime') return rate;
   if (status === 'half_day') return Math.round(rate / 2);
   return 0;
 }
@@ -176,5 +201,61 @@ export function computePaymentsOverview({ attendanceRecords = [], paymentRecords
     totalWagePaidPaise,
     amountPaidPaise,
     pendingPaymentsPaise,
+  };
+}
+
+/**
+ * Returns number of days in a 1-indexed month (1..12), accurately handling leap years.
+ */
+export function getDaysInMonth(year, month) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+/**
+ * Compute monthly summary totals across workers and attendance records.
+ * P = 1 payable day, A = 0, HF = 0.5, OT = 1 (no assumed multiplier or double-counting).
+ */
+export function computeMonthlyTotals(workers = [], records = []) {
+  const byWorker = new Map();
+  for (const w of workers) {
+    byWorker.set(w.id, { P: 0, A: 0, HF: 0, OT: 0, payableDays: 0 });
+  }
+
+  let totalP = 0;
+  let totalA = 0;
+  let totalHF = 0;
+  let totalOT = 0;
+
+  for (const rec of records) {
+    const entry = byWorker.get(rec.workerId);
+    if (!entry) continue;
+    const norm = normalizeAttendanceStatus(rec.status);
+    if (norm === 'present') {
+      entry.P += 1;
+      entry.payableDays += 1;
+      totalP += 1;
+    } else if (norm === 'absent') {
+      entry.A += 1;
+      totalA += 1;
+    } else if (norm === 'half_day') {
+      entry.HF += 1;
+      entry.payableDays += 0.5;
+      totalHF += 1;
+    } else if (norm === 'overtime') {
+      entry.OT += 1;
+      entry.payableDays += 1;
+      totalOT += 1;
+    }
+  }
+
+  return {
+    byWorker,
+    totals: {
+      totalWorkers: workers.length,
+      totalP,
+      totalA,
+      totalHF,
+      totalOT,
+    },
   };
 }

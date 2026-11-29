@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getBusinessDateIST } from '@haajari/shared';
 import { DICTIONARIES, LANGUAGES } from '../i18n/dictionaries.js';
-import { dataService } from '../services/dataService.js';
+import { authService, dataService } from '../services/dataService.js';
 
 const AppContext = createContext(null);
 
@@ -9,14 +9,18 @@ export function AppProvider({ children }) {
   const [lang, setLangState] = useState(() => {
     try {
       const saved = localStorage.getItem('haajari_lang');
-      return saved && DICTIONARIES[saved] ? saved : 'hi';
+      return saved && DICTIONARIES[saved] ? saved : 'en';
     } catch {
-      return 'hi';
+      return 'en';
     }
   });
 
+  const [user, setUser] = useState(null);
+  const [company, setCompany] = useState(null);
   const [sites, setSites] = useState([]);
-  const [siteId, setSiteId] = useState('site-skh');
+  const [siteId, setSiteId] = useState('');
+  const [authLoading, setAuthLoading] = useState(true);
+
   const [businessDate, setBusinessDate] = useState(() => getBusinessDateIST());
   const [pendingPreview, setPendingPreview] = useState(null);
   const [lastSavedResult, setLastSavedResult] = useState(null);
@@ -45,30 +49,78 @@ export function AppProvider({ children }) {
     setRefreshTick((n) => n + 1);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    dataService
-      .getSites()
-      .then((list) => {
-        if (!active || !Array.isArray(list) || list.length === 0) return;
-        setSites(list);
-        setSiteId((curr) => (list.some((s) => s.id === curr) ? curr : list[0].id));
-      })
-      .catch((err) => {
-        if (active) showToast(err.message || 'Failed to load sites', 'error');
+  const refreshSession = useCallback(async () => {
+    try {
+      const res = await authService.me();
+      setUser(res.user);
+      setCompany(res.company || null);
+      const siteList = res.sites || [];
+      setSites(siteList);
+      setSiteId((curr) => {
+        if (curr && siteList.some((s) => s.id === curr)) return curr;
+        return siteList[0]?.id || '';
       });
-    return () => {
-      active = false;
-    };
-  }, [showToast]);
+      return res;
+    } catch {
+      setUser(null);
+      setCompany(null);
+      setSites([]);
+      setSiteId('');
+      return null;
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
 
-  const activeSite = sites.find((s) => s.id === siteId) || {
-    id: siteId,
-    name: 'Shree Krishna Heights',
-  };
+  const refreshSites = useCallback(async () => {
+    try {
+      const list = await dataService.getSites();
+      setSites(list);
+      setSiteId((curr) => {
+        if (curr && list.some((s) => s.id === curr)) return curr;
+        return list[0]?.id || '';
+      });
+    } catch {
+      setSites([]);
+    }
+  }, []);
 
+  const login = useCallback(
+    async (payload) => {
+      await authService.login(payload);
+      return refreshSession();
+    },
+    [refreshSession]
+  );
+
+  const register = useCallback(
+    async (payload) => {
+      await authService.register(payload);
+      return refreshSession();
+    },
+    [refreshSession]
+  );
+
+  const logout = useCallback(async () => {
+    try {
+      await authService.logout();
+    } finally {
+      setUser(null);
+      setCompany(null);
+      setSites([]);
+      setSiteId('');
+      setPendingPreview(null);
+      setLastSavedResult(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSession();
+  }, [refreshSession]);
+
+  const activeSite = sites.find((s) => s.id === siteId) || null;
   const t = DICTIONARIES[lang] || DICTIONARIES.en;
-  const langMeta = LANGUAGES[lang] || LANGUAGES.hi;
+  const langMeta = LANGUAGES[lang] || LANGUAGES.en;
 
   return (
     <AppContext.Provider
@@ -77,6 +129,16 @@ export function AppProvider({ children }) {
         setLang,
         langMeta,
         t,
+        user,
+        setUser,
+        company,
+        setCompany,
+        authLoading,
+        login,
+        register,
+        logout,
+        refreshSession,
+        refreshSites,
         sites,
         siteId,
         setSiteId,
@@ -91,7 +153,6 @@ export function AppProvider({ children }) {
         triggerRefresh,
         toast,
         showToast,
-        dataMode: dataService.mode,
       }}
     >
       {children}

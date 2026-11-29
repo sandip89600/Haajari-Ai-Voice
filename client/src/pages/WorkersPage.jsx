@@ -8,7 +8,8 @@ import { AppShell } from '../components/AppShell.jsx';
 import { StatusBadge } from '../components/StatusBadge.jsx';
 
 export function WorkersPage() {
-  const { t, siteId, businessDate, refreshTick, triggerRefresh, showToast } = useApp();
+  const { t, user, siteId, businessDate, refreshTick, triggerRefresh, showToast } = useApp();
+  const canManageWorkers = user?.role === 'contractor' || user?.permissions?.canManageWorkers;
   const [workers, setWorkers] = useState([]);
   const [attendanceMap, setAttendanceMap] = useState(new Map());
   const [search, setSearch] = useState('');
@@ -20,6 +21,11 @@ export function WorkersPage() {
   const [newWageRupees, setNewWageRupees] = useState('600');
 
   useEffect(() => {
+    if (!siteId) {
+      setWorkers([]);
+      setAttendanceMap(new Map());
+      return;
+    }
     let active = true;
     Promise.all([
       dataService.getWorkers(siteId),
@@ -121,14 +127,17 @@ export function WorkersPage() {
             <Mic className="w-5 h-5" aria-hidden="true" />
             <span>{t.workers.addByVoice}</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-xs min-h-[48px] px-md rounded-md bg-surface text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-subtle"
-          >
-            <UserPlus className="w-5 h-5" aria-hidden="true" />
-            <span>{t.workers.addWorker}</span>
-          </button>
+          {canManageWorkers && (
+            <button
+              type="button"
+              disabled={!siteId}
+              onClick={() => setAddModalOpen(true)}
+              className="inline-flex items-center gap-xs min-h-[48px] px-md rounded-md bg-surface text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-subtle disabled:opacity-50"
+            >
+              <UserPlus className="w-5 h-5" aria-hidden="true" />
+              <span>{t.workers.addWorker}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -167,7 +176,16 @@ export function WorkersPage() {
       </div>
 
       {/* Worker Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-md items-stretch">
+      {!siteId ? (
+        <div className="bg-surface border border-border rounded-lg p-xl text-center font-body text-body-md text-text-muted">
+          No construction sites yet. Create your first site.
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="bg-surface border border-border rounded-lg p-xl text-center font-body text-body-md text-text-muted">
+          No workers added yet.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-md items-stretch">
         {filtered.map((w) => (
           <article
             key={w.id}
@@ -204,7 +222,8 @@ export function WorkersPage() {
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      )}
 
       {/* Worker Details Modal */}
       {selectedSummary && (

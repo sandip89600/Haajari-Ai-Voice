@@ -105,7 +105,7 @@ export function SmartConfirmationPage() {
 
       setLastSavedResult({
         ...saved,
-        siteName: activeSite.name,
+        siteName: activeSite?.name || '',
         spokenText,
       });
       setPendingPreview(null);
@@ -222,7 +222,7 @@ export function SmartConfirmationPage() {
                 <p className="font-body text-body-md text-text-secondary">
                   {worker.id} · {worker.profession}
                 </p>
-                <p className="font-label text-label-md text-text-muted">Site: {activeSite.name}</p>
+                <p className="font-label text-label-md text-text-muted">Site: {activeSite?.name || ''}</p>
               </div>
             </div>
             <span className="inline-flex items-center gap-xs px-compact py-xs rounded-full bg-success-tint text-on-success-tint font-label text-label-md">

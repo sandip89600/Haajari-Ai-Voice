@@ -26,6 +26,10 @@ export function AttendancePage() {
   const [newStatus, setNewStatus] = useState('present');
 
   useEffect(() => {
+    if (!siteId) {
+      setRecords([]);
+      return;
+    }
     let active = true;
     dataService
       .getAttendance(siteId, businessDate, 'all')
@@ -114,6 +118,13 @@ export function AttendancePage() {
           </div>
 
           <Link
+            to="/attendance/monthly"
+            className="inline-flex items-center gap-xs min-h-[48px] px-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:brightness-110"
+          >
+            <Calendar className="w-5 h-5" aria-hidden="true" />
+            <span>Monthly Register</span>
+          </Link>
+          <Link
             to="/voice"
             className="inline-flex items-center gap-xs min-h-[48px] px-md rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95"
           >
@@ -193,9 +204,13 @@ export function AttendancePage() {
 
       {/* Attendance List */}
       <section className="bg-surface border border-border rounded-lg divide-y divide-border">
-        {filtered.length === 0 ? (
+        {!siteId ? (
           <div className="p-lg text-center font-body text-body-md text-text-muted">
-            No matching worker records for this date.
+            No construction sites yet. Create your first site.
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="p-lg text-center font-body text-body-md text-text-muted">
+            No attendance records available.
           </div>
         ) : (
           filtered.map((row) => (

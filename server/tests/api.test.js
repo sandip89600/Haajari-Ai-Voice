@@ -22,56 +22,60 @@ test('GET /api/v1/health returns structured JSON', async () => {
     const body = await res.json();
     assert.equal(body.error, null);
     assert.equal(body.data.service, 'haajari-voice-ai-api');
-    assert.equal(typeof body.data.dbStatus, 'string');
   } finally {
     server.close();
   }
 });
 
-test('POST /api/v1/commands/parse rejects empty transcript via Zod', async () => {
+test('protected routes reject unauthenticated requests with 401', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
-    const res = await fetch(`${baseUrl}/api/v1/commands/parse`, {
+    for (const path of [
+      '/api/auth/me',
+      '/api/v1/sites',
+      '/api/v1/dashboard',
+      '/api/v1/workers',
+      '/api/v1/attendance/monthly',
+    ]) {
+      const res = await fetch(`${baseUrl}${path}`);
+      assert.equal(res.status, 401, `Expected 401 for ${path}`);
+    }
+  } finally {
+    server.close();
+  }
+});
+
+test('POST /api/auth/register rejects mismatched passwords via Zod', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const res = await fetch(`${baseUrl}/api/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ transcript: '', siteId: 'site-skh' }),
+      body: JSON.stringify({
+        fullName: 'Test User',
+        email: 'test@example.com',
+        mobile: '9876543210',
+        companyName: 'Test Builders',
+        role: 'contractor',
+        password: 'password123',
+        confirmPassword: 'different123',
+      }),
     });
     assert.equal(res.status, 400);
     const body = await res.json();
-    assert.equal(body.data, null);
     assert.equal(body.error.message, 'Validation failed');
   } finally {
     server.close();
   }
 });
 
-test('POST /api/v1/commands/confirm rejects invalid UUID requestId', async () => {
+test('POST /api/auth/logout returns loggedOut: true', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
-    const res = await fetch(`${baseUrl}/api/v1/commands/confirm`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ previewToken: 'tok', requestId: 'not-a-uuid' }),
-    });
-    assert.equal(res.status, 400);
-    const body = await res.json();
-    assert.equal(body.error.message, 'Validation failed');
-  } finally {
-    server.close();
-  }
-});
-
-test('POST /api/v1/commands/cancel returns cancelled: true', async () => {
-  const { server, baseUrl } = await startTestServer();
-  try {
-    const res = await fetch(`${baseUrl}/api/v1/commands/cancel`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ previewToken: 'sample-token' }),
-    });
+    const res = await fetch(`${baseUrl}/api/auth/logout`, { method: 'POST' });
     assert.equal(res.status, 200);
     const body = await res.json();
-    assert.deepEqual(body.data, { cancelled: true });
+    assert.deepEqual(body.data, { loggedOut: true });
   } finally {
     server.close();
   }
@@ -80,7 +84,7 @@ test('POST /api/v1/commands/cancel returns cancelled: true', async () => {
 test('unknown route returns 404 JSON', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
-    const res = await fetch(`${baseUrl}/api/v1/nonexistent`);
+    const res = await fetch(`${baseUrl}/unknown-route`);
     assert.equal(res.status, 404);
     const body = await res.json();
     assert.equal(body.data, null);

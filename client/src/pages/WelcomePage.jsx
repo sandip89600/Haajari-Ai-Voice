@@ -12,10 +12,10 @@ const LANG_OPTIONS = [
 ];
 
 export function WelcomePage() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, user } = useApp();
   const navigate = useNavigate();
 
-  const currentLangLabel = LANG_OPTIONS.find((l) => l.code === lang)?.label || 'हिंदी (Hindi)';
+  const currentLangLabel = LANG_OPTIONS.find((l) => l.code === lang)?.label || 'English';
 
   return (
     <div className="min-h-screen flex flex-col justify-between px-md py-xl lg:px-xl bg-background text-on-background">
@@ -28,9 +28,13 @@ export function WelcomePage() {
             <p className="font-label text-label-md text-text-muted">{t.tagline}</p>
           </div>
         </div>
-        <span className="font-label text-label-md px-compact py-xs rounded-full bg-surface border border-border text-text-secondary">
-          {t.demoWorkspace}
-        </span>
+        <button
+          type="button"
+          onClick={() => navigate(user ? '/' : '/login')}
+          className="font-label text-label-md px-md py-xs rounded-full bg-surface border border-border text-on-surface hover:bg-surface-subtle"
+        >
+          {user ? 'Dashboard' : 'Sign In'}
+        </button>
       </header>
 
       {/* Main Onboarding Card */}
@@ -114,7 +118,7 @@ export function WelcomePage() {
             </p>
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => navigate(user ? '/' : '/login')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-compact rounded-md bg-accent text-on-accent font-label text-label-lg hover:brightness-95 active:scale-[0.98] transition-all"
             >
               <span>{t.welcome.getStarted}</span>

@@ -12,6 +12,8 @@ import {
   Building2,
   ArrowRight,
   HardHat,
+  LogOut,
+  Shield,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { BrandLogo } from './BrandLogo.jsx';
@@ -30,14 +32,25 @@ export function formatReadableDate(dateStr) {
 }
 
 export function AppShell({ children }) {
-  const { t, langMeta, sites, siteId, setSiteId, businessDate, dataMode } = useApp();
+  const { t, langMeta, user, company, logout, sites, siteId, setSiteId, businessDate } = useApp();
+
+  const initials = (user?.fullName || 'U')
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
   const navItems = [
     { to: '/', label: t.nav.home, icon: Home, end: true },
     { to: '/workers', label: t.nav.workers, icon: Users },
     { to: '/voice', label: t.nav.voice, icon: Mic, isVoice: true },
     { to: '/attendance', label: t.nav.attendance, icon: ClipboardCheck },
+    { to: '/attendance/monthly', label: 'Monthly Register', icon: ClipboardCheck },
     { to: '/payments', label: t.nav.payments, icon: Wallet },
+    ...(user?.role === 'contractor'
+      ? [{ to: '/team', label: 'Sites & Team', icon: Shield }]
+      : []),
   ];
 
   return (
@@ -46,13 +59,15 @@ export function AppShell({ children }) {
       <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 bg-surface border-r border-border lg:sticky lg:top-0 lg:h-screen justify-between p-md">
         <div className="flex flex-col gap-lg">
           <Link
-            to="/welcome"
+            to="/"
             className="flex items-center gap-compact px-sm py-xs rounded-md hover:bg-surface-subtle transition-colors"
           >
             <BrandLogo size={40} />
-            <div>
-              <p className="font-label text-label-lg text-on-surface">{t.brand}</p>
-              <p className="font-label text-label-md text-text-muted">{t.tagline}</p>
+            <div className="min-w-0">
+              <p className="font-label text-label-lg text-on-surface truncate">{t.brand}</p>
+              <p className="font-label text-label-md text-text-muted truncate">
+                {company?.name || user?.companyName || t.tagline}
+              </p>
             </div>
           </Link>
 
@@ -61,18 +76,22 @@ export function AppShell({ children }) {
             <span className="font-label text-label-md text-text-muted">Active Site</span>
             <div className="flex items-center gap-xs">
               <MapPin className="w-4 h-4 text-on-accent-tint shrink-0" aria-hidden="true" />
-              <select
-                aria-label="Select active construction site"
-                value={siteId}
-                onChange={(e) => setSiteId(e.target.value)}
-                className="w-full bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer"
-              >
-                {sites.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
+              {sites.length === 0 ? (
+                <span className="font-label text-label-md text-text-muted">No sites yet</span>
+              ) : (
+                <select
+                  aria-label="Select active construction site"
+                  value={siteId}
+                  onChange={(e) => setSiteId(e.target.value)}
+                  className="w-full bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer"
+                >
+                  {sites.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
           </div>
 
@@ -117,10 +136,10 @@ export function AppShell({ children }) {
         </div>
 
         {/* Sidebar Footer Metadata */}
-        <div className="flex flex-col gap-sm pt-md border-t border-border">
+        <div className="flex flex-col gap-xs pt-md border-t border-border">
           <Link
             to="/welcome"
-            className="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
+            className="flex items-center gap-compact min-h-[40px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
           >
             <Languages className="w-4 h-4" aria-hidden="true" />
             <span>
@@ -129,17 +148,19 @@ export function AppShell({ children }) {
           </Link>
           <Link
             to="/voice-states"
-            className="flex items-center gap-compact min-h-[44px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
+            className="flex items-center gap-compact min-h-[40px] px-compact rounded-md text-text-secondary hover:bg-surface-subtle font-label text-label-md"
           >
             <HelpCircle className="w-4 h-4" aria-hidden="true" />
             <span>{t.nav.voiceGuide}</span>
           </Link>
-          <div className="px-compact py-sm rounded-DEFAULT bg-surface-subtle flex flex-col gap-xs">
-            <span className="font-label text-label-md text-on-surface">
-              {dataMode === 'local' ? `${t.demoWorkspace} (Local)` : 'Connected API Mode'}
-            </span>
-            <span className="font-label text-label-md text-text-muted">{t.poweredBy}</span>
-          </div>
+          <button
+            type="button"
+            onClick={logout}
+            className="flex items-center gap-compact min-h-[40px] px-compact rounded-md text-on-error-tint hover:bg-error-tint font-label text-label-md text-left"
+          >
+            <LogOut className="w-4 h-4" aria-hidden="true" />
+            <span>Logout</span>
+          </button>
         </div>
       </aside>
 
@@ -154,18 +175,22 @@ export function AppShell({ children }) {
             <div className="flex items-center gap-sm min-w-0">
               <div className="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT bg-surface-subtle border border-border text-on-surface">
                 <Building2 className="w-4 h-4 text-on-accent-tint shrink-0" aria-hidden="true" />
-                <select
-                  aria-label="Active construction site"
-                  value={siteId}
-                  onChange={(e) => setSiteId(e.target.value)}
-                  className="bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer truncate max-w-[170px] sm:max-w-none"
-                >
-                  {sites.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
+                {sites.length === 0 ? (
+                  <span className="font-label text-label-md text-text-muted">No sites yet</span>
+                ) : (
+                  <select
+                    aria-label="Active construction site"
+                    value={siteId}
+                    onChange={(e) => setSiteId(e.target.value)}
+                    className="bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer truncate max-w-[160px] sm:max-w-none"
+                  >
+                    {sites.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
               <span className="hidden md:inline font-body text-body-md text-text-secondary">
                 {formatReadableDate(businessDate)}
@@ -174,8 +199,8 @@ export function AppShell({ children }) {
           </div>
 
           <div className="flex items-center gap-sm shrink-0">
-            <span className="hidden sm:inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle border border-border font-label text-label-md text-text-secondary">
-              {dataMode === 'local' ? 'Local Demo' : 'API'}
+            <span className="hidden sm:inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle border border-border font-label text-label-md text-text-secondary capitalize">
+              {user?.role}
             </span>
             <Link
               to="/welcome"
@@ -184,12 +209,14 @@ export function AppShell({ children }) {
               <Languages className="w-4 h-4" aria-hidden="true" />
               <span>{langMeta.shortLabel} / EN</span>
             </Link>
-            <div
-              className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg"
-              aria-label="Contractor profile"
+            <Link
+              to="/profile"
+              title={`${user?.fullName || 'Profile'} (${user?.role || ''})`}
+              aria-label="Profile and Account Settings"
+              className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-lg hover:brightness-110"
             >
-              VK
-            </div>
+              {initials}
+            </Link>
           </div>
         </header>
 
@@ -245,15 +272,24 @@ export function AppShell({ children }) {
           <span>{t.nav.attendance}</span>
         </NavLink>
         <NavLink
-          to="/payments"
+          to={user?.role === 'contractor' ? '/team' : '/payments'}
           className={({ isActive }) =>
             `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
               isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
             }`
           }
         >
-          <Wallet className="w-5 h-5" aria-hidden="true" />
-          <span>{t.nav.payments}</span>
+          {user?.role === 'contractor' ? (
+            <>
+              <Shield className="w-5 h-5" aria-hidden="true" />
+              <span>Team</span>
+            </>
+          ) : (
+            <>
+              <Wallet className="w-5 h-5" aria-hidden="true" />
+              <span>{t.nav.payments}</span>
+            </>
+          )}
         </NavLink>
       </nav>
     </div>

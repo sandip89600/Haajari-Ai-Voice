@@ -17,6 +17,11 @@ const STATUS_STYLES = {
     icon: Clock,
     label: 'Half Day',
   },
+  overtime: {
+    bg: 'bg-blue-100 text-blue-800',
+    icon: Clock,
+    label: 'Overtime (OT)',
+  },
   unmarked: {
     bg: 'bg-surface-subtle text-on-surface-subtle',
     icon: Circle,

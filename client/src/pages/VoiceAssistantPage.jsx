@@ -56,6 +56,11 @@ export function VoiceAssistantPage() {
       return;
     }
 
+    if (!activeSite?.id) {
+      showToast('Please create or select a construction site first.', 'error');
+      return;
+    }
+
     setUiState('processing');
     setClarification(null);
     setQueryResult(null);
@@ -178,7 +183,9 @@ export function VoiceAssistantPage() {
           </Link>
           <div>
             <h1 className="font-headline text-headline-md text-on-surface">{t.brand}</h1>
-            <p className="font-label text-label-md text-text-muted">{activeSite.name}</p>
+            <p className="font-label text-label-md text-text-muted">
+              {activeSite?.name || 'No site selected'}
+            </p>
           </div>
         </div>
 
