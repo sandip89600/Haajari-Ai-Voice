@@ -190,7 +190,7 @@ export function DashboardPage() {
       >
         <div className="flex flex-col gap-md text-center lg:text-left max-w-xl">
           <div className="flex flex-col gap-xs">
-            <h2 className="font-display text-display-lg text-on-primary text-balance">
+            <h2 className="font-display text-2xl sm:text-display-lg text-on-primary text-balance">
               {t.dashboard.heroTitle}
             </h2>
             <p className="font-body text-body-lg text-accent-ring text-pretty">

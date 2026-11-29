@@ -167,13 +167,13 @@ export function AppShell({ children }) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 pb-24 lg:pb-0">
         {/* Sticky Top Header */}
-        <header className="sticky top-0 z-20 bg-surface border-b border-border px-md lg:px-xl py-compact flex items-center justify-between gap-md">
-          <div className="flex items-center gap-compact min-w-0">
+        <header className="sticky top-0 z-20 bg-surface border-b border-border px-sm sm:px-md lg:px-xl py-compact flex items-center justify-between gap-sm sm:gap-md">
+          <div className="flex items-center gap-sm sm:gap-compact min-w-0">
             <div className="lg:hidden w-9 h-9 rounded-md bg-primary flex items-center justify-center text-accent shrink-0">
               <HardHat className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="flex items-center gap-sm min-w-0">
-              <div className="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT bg-surface-subtle border border-border text-on-surface">
+              <div className="inline-flex items-center gap-xs min-h-[40px] px-sm sm:px-compact rounded-DEFAULT bg-surface-subtle border border-border text-on-surface min-w-0">
                 <Building2 className="w-4 h-4 text-on-accent-tint shrink-0" aria-hidden="true" />
                 {sites.length === 0 ? (
                   <span className="font-label text-label-md text-text-muted">No sites yet</span>
@@ -182,7 +182,7 @@ export function AppShell({ children }) {
                     aria-label="Active construction site"
                     value={siteId}
                     onChange={(e) => setSiteId(e.target.value)}
-                    className="bg-transparent font-label text-label-lg text-on-surface focus:outline-none cursor-pointer truncate max-w-[160px] sm:max-w-none"
+                    className="bg-transparent font-label text-label-md sm:text-label-lg text-on-surface focus:outline-none cursor-pointer truncate max-w-[115px] sm:max-w-[200px] md:max-w-none"
                   >
                     {sites.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -198,16 +198,19 @@ export function AppShell({ children }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-sm shrink-0">
+          <div className="flex items-center gap-xs sm:gap-sm shrink-0">
             <span className="hidden sm:inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle border border-border font-label text-label-md text-text-secondary capitalize">
               {user?.role}
             </span>
             <Link
               to="/welcome"
-              className="inline-flex items-center gap-xs min-h-[40px] px-compact rounded-DEFAULT border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle"
+              className="inline-flex items-center gap-xs min-h-[40px] px-sm sm:px-compact rounded-DEFAULT border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle"
             >
               <Languages className="w-4 h-4" aria-hidden="true" />
-              <span>{langMeta.shortLabel} / EN</span>
+              <span>
+                {langMeta.shortLabel}
+                <span className="hidden sm:inline"> / EN</span>
+              </span>
             </Link>
             <Link
               to="/profile"
@@ -228,53 +231,53 @@ export function AppShell({ children }) {
       {/* Mobile Fixed Bottom Navigation */}
       <nav
         aria-label="Mobile Navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border px-sm py-xs flex items-center justify-around"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border px-xs sm:px-sm pt-xs pb-[max(0.25rem,env(safe-area-inset-bottom))] flex items-center justify-around"
       >
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+            `flex-1 min-w-0 flex flex-col items-center justify-center min-h-[48px] font-label text-[11px] sm:text-label-md ${
               isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
             }`
           }
         >
           <Home className="w-5 h-5" aria-hidden="true" />
-          <span>{t.nav.home}</span>
+          <span className="truncate max-w-[64px]">{t.nav.home}</span>
         </NavLink>
         <NavLink
           to="/workers"
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+            `flex-1 min-w-0 flex flex-col items-center justify-center min-h-[48px] font-label text-[11px] sm:text-label-md ${
               isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
             }`
           }
         >
           <Users className="w-5 h-5" aria-hidden="true" />
-          <span>{t.nav.workers}</span>
+          <span className="truncate max-w-[64px]">{t.nav.workers}</span>
         </NavLink>
         <NavLink
           to="/voice"
           aria-label={t.nav.voice}
-          className="-mt-6 w-16 h-16 rounded-full bg-accent text-on-accent shadow-md ring-4 ring-surface flex items-center justify-center"
+          className="-mt-6 w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-full bg-accent text-on-accent shadow-md ring-4 ring-surface flex items-center justify-center"
         >
-          <Mic className="w-7 h-7" aria-hidden="true" />
+          <Mic className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
         </NavLink>
         <NavLink
           to="/attendance"
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+            `flex-1 min-w-0 flex flex-col items-center justify-center min-h-[48px] font-label text-[11px] sm:text-label-md ${
               isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
             }`
           }
         >
           <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
-          <span>{t.nav.attendance}</span>
+          <span className="truncate max-w-[64px]">{t.nav.attendance}</span>
         </NavLink>
         <NavLink
           to={user?.role === 'contractor' ? '/team' : '/payments'}
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[56px] min-h-[48px] font-label text-label-md ${
+            `flex-1 min-w-0 flex flex-col items-center justify-center min-h-[48px] font-label text-[11px] sm:text-label-md ${
               isActive ? 'text-on-surface font-semibold' : 'text-text-muted'
             }`
           }
@@ -282,12 +285,12 @@ export function AppShell({ children }) {
           {user?.role === 'contractor' ? (
             <>
               <Shield className="w-5 h-5" aria-hidden="true" />
-              <span>Team</span>
+              <span className="truncate max-w-[64px]">Team</span>
             </>
           ) : (
             <>
               <Wallet className="w-5 h-5" aria-hidden="true" />
-              <span>{t.nav.payments}</span>
+              <span className="truncate max-w-[64px]">{t.nav.payments}</span>
             </>
           )}
         </NavLink>
