@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
+    "build": "node --check src/index.js",
     "seed": "node src/seed/seed.js",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
+    "@haajari/shared": "file:../shared",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
