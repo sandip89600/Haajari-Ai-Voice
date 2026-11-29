@@ -12,10 +12,15 @@ export function createApp() {
 
   app.use(helmet());
 
-  const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  const defaultOrigins = [
+    'http://localhost:5173',
+    'https://haajari-ai-voice-xi.vercel.app',
+  ];
+  const envOrigins = (process.env.CLIENT_ORIGIN || '')
     .split(',')
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+  const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
   app.use(
     cors({
