@@ -3,11 +3,36 @@ const API_AUTH =
   import.meta.env.VITE_AUTH_BASE_URL ||
   (API_V1.endsWith('/api/v1') ? API_V1.replace(/\/api\/v1$/, '/api/auth') : '/api/auth');
 
+const TOKEN_KEY = 'haajari_auth_token';
+
+function getStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function setStoredToken(token) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
 async function request(url, options = {}) {
+  const token = getStoredToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(options.headers || {}),
+  };
   const res = await fetch(url, {
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
+    headers,
   });
   const json = await res.json().catch(() => null);
   if (!res.ok || json?.error) {
@@ -21,16 +46,31 @@ async function request(url, options = {}) {
 }
 
 export const authService = {
-  register: (payload) =>
-    request(`${API_AUTH}/register`, { method: 'POST', body: JSON.stringify(payload) }),
-  login: (payload) =>
-    request(`${API_AUTH}/login`, { method: 'POST', body: JSON.stringify(payload) }),
-  logout: () => request(`${API_AUTH}/logout`, { method: 'POST' }),
+  register: async (payload) => {
+    const data = await request(`${API_AUTH}/register`, { method: 'POST', body: JSON.stringify(payload) });
+    if (data?.token) setStoredToken(data.token);
+    return data;
+  },
+  login: async (payload) => {
+    const data = await request(`${API_AUTH}/login`, { method: 'POST', body: JSON.stringify(payload) });
+    if (data?.token) setStoredToken(data.token);
+    return data;
+  },
+  logout: async () => {
+    try {
+      return await request(`${API_AUTH}/logout`, { method: 'POST' });
+    } finally {
+      setStoredToken('');
+    }
+  },
   me: () => request(`${API_AUTH}/me`),
   updateProfile: (payload) =>
     request(`${API_AUTH}/profile`, { method: 'PATCH', body: JSON.stringify(payload) }),
-  deleteAccount: (payload) =>
-    request(`${API_AUTH}/account`, { method: 'DELETE', body: JSON.stringify(payload) }),
+  deleteAccount: async (payload) => {
+    const data = await request(`${API_AUTH}/account`, { method: 'DELETE', body: JSON.stringify(payload) });
+    setStoredToken('');
+    return data;
+  },
   forgotPassword: (payload) =>
     request(`${API_AUTH}/forgot-password`, { method: 'POST', body: JSON.stringify(payload) }),
   resetPassword: (payload) =>

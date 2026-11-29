@@ -143,6 +143,7 @@ router.post('/register', validateBody(registerSchema), async (req, res, next) =>
     res.status(201).json({
       data: {
         user: sanitizeUser(user, company),
+        token,
       },
       error: null,
     });
@@ -188,6 +189,7 @@ router.post('/login', validateBody(loginSchema), async (req, res, next) => {
     res.json({
       data: {
         user: sanitizeUser(user, company),
+        token,
       },
       error: null,
     });
