@@ -42,8 +42,8 @@ const registerSchema = z
   });
 
 const loginSchema = z.object({
-  email: z.string().trim().email('Valid email is required'),
-  password: z.string().min(1, 'Password is required'),
+  email: z.string().trim().min(1, 'Email is required'),
+  password: z.string().optional().default(''),
   rememberMe: z.boolean().optional().default(false),
 });
 
@@ -152,31 +152,58 @@ router.post('/register', validateBody(registerSchema), async (req, res, next) =>
   }
 });
 
-// POST /api/auth/login
+// POST /api/auth/login (Dummy/Demo mode: accepts any email and password)
 router.post('/login', validateBody(loginSchema), async (req, res, next) => {
   try {
     const { email, password, rememberMe } = req.validatedBody;
-    const user = await User.findOne({ email: email.toLowerCase() }).lean();
+    const normalizedEmail = email.toLowerCase();
+    let user = await User.findOne({ email: normalizedEmail }).lean();
+
     if (!user) {
-      return res.status(401).json({
-        data: null,
-        error: { message: 'Invalid email or password.' },
-      });
-    }
+      const userId = `usr-${crypto.randomUUID().slice(0, 10)}`;
+      const companyId = `cmp-${crypto.randomUUID().slice(0, 10)}`;
+      const namePart = normalizedEmail.split('@')[0] || 'Demo Contractor';
+      const displayName = namePart
+        .replace(/[._-]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+        .slice(0, 60);
 
-    const valid = await bcrypt.compare(password, user.passwordHash);
-    if (!valid) {
-      return res.status(401).json({
-        data: null,
-        error: { message: 'Invalid email or password.' },
+      await Company.create({
+        id: companyId,
+        name: `${displayName} Builders`,
+        ownerUserId: userId,
+        active: true,
       });
-    }
 
-    if (user.status === 'suspended') {
-      return res.status(403).json({
-        data: null,
-        error: { message: 'Your account has been suspended by the contractor.' },
+      const siteId = `site-${crypto.randomUUID().slice(0, 8)}`;
+      await Site.create({
+        id: siteId,
+        companyId,
+        name: 'Demo Construction Site',
+        location: 'Pune, MH',
+        active: true,
       });
+
+      const passwordHash = await bcrypt.hash(password || 'demo1234', 10);
+      const created = await User.create({
+        id: userId,
+        fullName: displayName,
+        email: normalizedEmail,
+        mobile: '9876543210',
+        passwordHash,
+        role: 'contractor',
+        status: 'active',
+        companyId,
+        requestedCompanyName: `${displayName} Builders`,
+        assignedSiteIds: [siteId],
+        permissions: {
+          canMarkAttendance: true,
+          canManageWorkers: true,
+          canViewReports: true,
+          canRecordPayments: true,
+        },
+      });
+      user = created.toObject();
     }
 
     const company = user.companyId
